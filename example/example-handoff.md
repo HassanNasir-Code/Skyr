@@ -1,80 +1,76 @@
-# Skyr — Example Handoff
+<!-- Fictional example. TaskFlow, its commits and its test results are invented. -->
 
-This is a fictional example; test results are illustrative.
+# Project Handoff
+
+> **Receiving agent:** check this document against the project before changing anything. Where they disagree, trust the project. Then continue from the first item in Recommended Next Steps.
 
 ## Project Overview
 
-- **Project:** TaskFlow
-- **Goal:** Build a web application that allows users to create, organise and track tasks.
-- **Current stage:** MVP development.
-- **Previous agent:** Claude Code.
-- **Receiving agent:** Codex.
+- Project name: TaskFlow
+- Final goal: A web application that lets users create, organise and track tasks.
+- Current development stage: MVP development
+- Written on, and by which agent: 21 December 2026, Claude Code. Handing over to Codex.
 
-## Technology Stack
+## Repository State
 
-- React
-- TypeScript
-- Tailwind CSS
-- Node.js
-- SQLite
+- Branch and latest commit: `task-editing` at `4f1c2ab` ("Add task editor form")
+- Uncommitted changes, and why: `server/routes/tasks.ts` has a half-written `PATCH /tasks/:id` route. It compiles but does not save yet.
+- Open pull requests or issues: None
 
 ## Completed Tasks
 
-- Initialised the project structure.
 - Created the dashboard interface.
 - Implemented task creation and deletion.
-- Configured the SQLite database.
-- Connected the frontend to the backend API.
+- Set up the SQLite database and connected the frontend to the API.
 
 ## Current Tasks
 
-- Implementing task editing functionality.
-- Resolving an issue with task completion status.
+- Task: Edit an existing task
+- Done so far: The form in `TaskEditor.tsx` opens with the task's current values.
+- Still missing: The Save button sends a request, but the server does not write it to the database.
 
 ## Pending Tasks
 
 - Implement user authentication.
 - Add task filtering and sorting.
 - Improve mobile responsiveness.
-- Write automated tests.
 - Prepare deployment documentation.
 
 ## Technical Decisions
 
-- SQLite was selected to simplify local development.
-- TypeScript was chosen to improve type safety.
-- The frontend and backend are separated to improve maintainability.
+- Decision: Use SQLite.
+- Reasoning: It needs no setup for local development. The user is happy to revisit this before launch.
+- Decision: Keep the frontend and backend separate.
+- Reasoning: The user plans to add a mobile app that uses the same API.
 
-## Known Issues
+## Failed Attempts
 
-- Task completion status does not persist after refreshing the page.
-- The task editing interface is incomplete.
-- Authentication has not yet been implemented.
+- Tried: Saving the completion status in the browser with `localStorage`.
+- Why it did not work: The status was lost on other devices, so it has to be stored in the database.
+
+## Known Issues and Blockers
+
+- A task's completion status is lost when the page is refreshed. The cause is the same missing database write as the editing problem.
 
 ## Relevant Files
 
-- `src/components/TaskList.tsx`
-- `src/components/TaskEditor.tsx`
-- `src/pages/Dashboard.tsx`
-- `server/routes/tasks.ts`
-- `server/database.ts`
+- `src/components/TaskEditor.tsx`: the editing form
+- `server/routes/tasks.ts`: the unfinished `PATCH` route
+- `server/database.ts`: `createTask` shows the pattern to follow for writing to the database
 
 ## Testing Status
 
-- Task creation: Passed manual testing.
-- Task deletion: Passed manual testing.
-- Task completion: Failed manual testing.
-- Automated tests: Not yet implemented.
+- Command to run the tests: None yet. Start the app with `npm run dev`.
+- Verified this session: Creating and deleting a task both survive a page refresh. Completing a task does not.
+- Assumed or not tested: Mobile layout.
 
 ## Recommended Next Steps
 
-1. Inspect the task completion API endpoint.
-2. Resolve the database persistence issue.
-3. Complete task editing functionality.
-4. Verify existing functionality before implementing authentication.
+1. In `server/database.ts`, add `updateTask`, following `createTask`. Call it from the `PATCH` route in `server/routes/tasks.ts`. It works when an edited title is still there after a refresh.
+2. Send the completion checkbox through the same route. It works when a completed task stays completed after a refresh.
+3. Add automated tests for creating, editing, completing and deleting a task before starting authentication.
 
-## Instructions for the Receiving Agent
+## Additional Context and Guidance
 
-Review the existing codebase and verify the information in this handoff before making changes. Preserve existing architectural decisions unless there is a justified reason to change them.
-
-Continue from the recommended next steps rather than restarting development.
+- The user prefers small commits, one per feature.
+- `SESSION_SECRET` in `.env` is already set for the authentication work. Ask the user for its value if you need it.

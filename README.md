@@ -2,37 +2,49 @@
 
 **Seamless handoffs between AI coding agents.**
 
-## What it's about
+Skyr is an open-source Agent Skill that passes a project from one AI coding agent to another. The first agent writes a `HANDOFF.md` file. The next agent reads it, checks it against the project, and carries on.
 
-Skyr is an open-source Agent Skill designed to help developers transfer project context between AI coding agents.
+Use it when you switch agents, get close to a usage limit, or start a new session.
 
-As AI-assisted development evolves, using multiple AI models within a single workflow is becoming increasingly common. However, switching between agents can result in lost context, duplicated work and unnecessary token consumption.
+## Install
 
-Skyr aims to solve this problem by generating a structured handoff document that allows another AI agent to understand the project's current state and continue development without starting from scratch.
+With [Node.js](https://nodejs.org) installed, run this in your project folder:
 
-## How it works
+```
+npx skills add HassanNasir-Code/Skyr
+```
 
-When activated, Skyr instructs the AI agent to generate a handoff document containing:
+The installer supports Claude Code, Codex, Cursor and other agents. To install by hand, copy this repository into your agent's skills folder as `skyr`, such as `.claude/skills/skyr` for Claude Code.
 
-- The project's overall goal.
-- Current development progress.
-- Completed, ongoing and pending tasks.
-- Important technical decisions and their reasoning.
-- Known issues and blockers.
-- Relevant development context.
-- Recommended next steps.
+## Use
 
-This document can then be passed to another AI coding agent, allowing development to continue with minimal context loss.
+**Before you switch**, tell your current agent:
+
+> Use Skyr to write a handoff.
+
+**In the next agent**, open the same project and say:
+
+> Read HANDOFF.md, check it against the project, then continue from the first next step.
+
+The next agent does not need Skyr installed. If it uses a different copy of the project, bring over `HANDOFF.md` and any uncommitted changes too.
+
+## What the handoff contains
+
+- The project's goal and current stage.
+- The branch, latest commit and uncommitted changes.
+- Completed, current and pending tasks.
+- Technical decisions and the reasons behind them.
+- What was tried and did not work.
+- Known issues, relevant files and test results.
+- Specific next steps.
+
+Results are marked as verified or assumed, so the next agent knows what to check. Passwords, keys and tokens are referred to by name only. Read the file yourself before you share it.
+
+See the [template](assets/HANDOFF-TEMPLATE.md) and a [fictional example](example/example-handoff.md).
 
 ## Why use it?
 
-- Simplify switching between AI coding agents.
-- Preserve important project context.
-- Reduce duplicated work.
-- Minimise unnecessary token consumption.
-- Maintain development continuity across sessions.
-- Avoid repeatedly explaining the same project.
-
-Skyr is designed to make AI-assisted development less dependent on a single model, provider or session.
-
-See the [fictional example handoff](example/example-handoff.md).
+- Avoid explaining the same project again.
+- Keep the reasons behind decisions, not just the code.
+- Avoid repeating work or retrying what already failed.
+- Depend less on a single model, provider or session.
